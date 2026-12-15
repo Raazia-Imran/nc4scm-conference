@@ -36,8 +36,8 @@ config.rewrites = Object.keys(pages).filter(path => path !== '/').map(path => ({
 config.redirects = [
   { source: '/images/sitemap.xml', destination: '/sitemap.xml', permanent: true },
   { source: '/index.html', destination: '/', permanent: true },
-  ...['/images/gcgc-2027-poster.webp', '/images/gcgc-2027-may-poster.png'].map(source => ({
-    source, destination: '/images/gcgc-2027-springer-poster.webp', permanent: true,
+  ...['/images/gcgc-2027-poster.webp', '/images/gcgc-2027-may-poster.png', '/images/gcgc-2027-springer-poster.webp'].map(source => ({
+    source, destination: '/images/gcgc-2027-final-poster.webp', permanent: true,
   })),
   ...['/og-banner.png', '/og-gcgc-2027-proceedings.png', '/og-gcgc-2027-may.png'].map(source => ({
     source, destination: '/og-gcgc-2027-springer.png', permanent: true,

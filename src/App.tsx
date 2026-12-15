@@ -371,6 +371,30 @@ function MediaLightbox({
   );
 }
 
+function SubmissionTimeline() {
+  return (
+    <section className="dates section">
+      <Reveal>
+        <span className="eyebrow">PROPOSED SUBMISSION TIMELINE</span>
+        <h2>Important dates</h2>
+        <p>
+          Key dates for submissions, decisions, author registration and the conference.
+        </p>
+      </Reveal>
+      <div>
+        {dates.map(([t, d], i) => (
+          <Reveal className="date-row" key={t}>
+            <span>{String(i + 1).padStart(2, "0")}</span>
+            <h3>{t}</h3>
+            <b>{d}</b>
+            <CalendarDays />
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   const [selectedTrack, setSelectedTrack] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
@@ -500,7 +524,7 @@ function Home() {
       >
         <div className="institution-heading">
           <span>Conference institutions</span>
-          <h2>Organized and supported by</h2>
+          <h2>Organizers, supporters and publisher</h2>
         </div>
         <div className="institution-logos">
           <div
@@ -542,15 +566,16 @@ function Home() {
             />
             <span>LC3</span>
           </div>
+          <Link className="institution-logo institution-publisher" to={proceedingsPath}>
+            <img src={img("logos/springer.png")} alt="Springer" width="869" height="302" />
+            <span>Proceedings publication</span>
+          </Link>
         </div>
         <div className="proceedings-publisher">
           <div>
             <span className="publisher-label">PROCEEDINGS PUBLICATION</span>
             <p>GCGC 2027 proceedings are planned for publication with Springer Nature.</p>
             <Link to={proceedingsPath}>View publication details <ArrowRight size={16} /></Link>
-          </div>
-          <div className="publisher-marks">
-            <div className="springer-mark"><img src={img("logos/springer.png")} alt="Springer" width="140" /></div>
           </div>
         </div>
       </section>
@@ -631,25 +656,7 @@ function Home() {
         </div>
       </section>
       <SubmissionDownloads compact />
-      <section className="dates section">
-        <Reveal>
-          <span className="eyebrow">PROPOSED SUBMISSION TIMELINE</span>
-          <h2>Important dates</h2>
-          <p>
-            Eight milestones guide authors from the call for papers to GCGC 2027
-          </p>
-        </Reveal>
-        <div>
-          {dates.map(([t, d], i) => (
-            <Reveal className="date-row" key={t}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <h3>{t}</h3>
-              <b>{d}</b>
-              <CalendarDays />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <SubmissionTimeline />
       <CTA />
       <section
         className="feature-film photo-reel home-archive"
@@ -925,16 +932,16 @@ function CallForPapers() {
         {!posterFailed ? (
           <a
             className="conference-poster-image"
-            href="/images/gcgc-2027-springer-poster.webp"
+            href="/images/gcgc-2027-final-poster.webp"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open full-size GCGC 2027 poster in a new tab"
           >
             <img
-              src="/images/gcgc-2027-springer-poster.webp"
+              src="/images/gcgc-2027-final-poster.webp"
               alt="GCGC 2027 conference poster, 1–2 May 2027 in Karachi"
-              width="1152"
-              height="2048"
+              width="1080"
+              height="1920"
               loading="eager"
               decoding="async"
               onError={() => setPosterFailed(true)}
@@ -992,6 +999,7 @@ function CallForPapers() {
         </Reveal>
       </section>
       <SubmissionDownloads />
+      <SubmissionTimeline />
       <section className="tracks section alt">
         <span className="eyebrow dark">03 TRACKS · 09 RESEARCH AREAS</span>
         <h2>Research tracks</h2>
