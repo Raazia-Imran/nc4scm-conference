@@ -299,3 +299,14 @@ footer{font-size:14px}footer h4,.copyright{font-size:11px}
 .proceedings-publication h2{margin-top:0;font-size:clamp(30px,4vw,48px)}
 .proceedings-logo{background:#142c32;border-radius:10px;padding:16px 23px}
 .proceedings-publication a,.downloads-heading a,.about-copy a,.guide p a{text-decoration:underline;text-underline-offset:3px}
+
+.proceedings-publisher{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.proceedings-publisher>div:first-child{max-width:600px}
+.proceedings-publisher .publisher-label{font-size:11px;letter-spacing:.1em;font-weight:700;color:#4d716a}
+.proceedings-publisher p{margin:8px 0;color:#233e39;line-height:1.5}
+.proceedings-publisher a{display:inline-flex;gap:7px;align-items:center;color:#275a45;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.publisher-marks{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.publisher-marks img{display:block;max-width:100%;height:auto}
+.atlantis-mark{background:#142c32;border-radius:8px;padding:12px 18px}
+.springer-mark{background:#fff;border:1px solid #dce5dc;border-radius:8px;padding:20px 16px}
+@media(max-width:700px){.publisher-marks{gap:8px}.springer-mark img{max-width:190px}}
