@@ -21,10 +21,10 @@ test('published keynote profiles are readable and link to the requested people',
 
 test('conference dates match in programme and structured data', async ({ page, request }) => {
   await page.goto('/programme');
-  await expect(page.getByRole('button', { name: 'Saturday First Day · 1 May' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Sunday Second Day · 2 May' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Friday First Day · 16 April' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Saturday Second Day · 17 April' })).toBeVisible();
   const html = await (await request.get('/')).text();
-  expect(html).toContain('"startDate": "2027-05-01"');
-  expect(html).toContain('"endDate": "2027-05-02"');
+  expect(html).toContain('"startDate": "2027-04-16"');
+  expect(html).toContain('"endDate": "2027-04-17"');
   expect(html).not.toContain('10–11 April');
 });

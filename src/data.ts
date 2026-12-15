@@ -24,7 +24,7 @@ export const dates=[
   ['Final acceptance notification','2 March 2027'],
   ['Camera-ready paper submission','12 March 2027'],
   ['Author registration deadline','16 March 2027'],
-  ['GCGC 2027 conference','1–2 May 2027']
+  ['GCGC 2027 conference','16–17 April 2027']
 ] as const;
 export const people=['Patron-in-Chief','Conference Chair','Conference Co-Chair','Technical Program Chair','Conference Secretary','Publication Chair','Finance Chair','Local Arrangements Chair'];
 export const nav=[['Home','/'],['About','/about'],['Call for Papers','/call-for-papers'],['Programme','/programme'],['Speakers','/speakers'],['Registration','/registration'],['Accommodation','/accommodation'],['Committees','/committees'],['Partners','/partners'],['Archive','/archive'],['Contact','/contact']];

@@ -61,7 +61,7 @@ function Header() {
   return (
     <div className={`navigation-shell ${scrolled ? "is-scrolled" : ""}`}>
       <div className="topbar">
-        <span>1–2 MAY 2027 · KARACHI</span>
+        <span>16–17 APRIL 2027 · KARACHI</span>
         <a href="mailto:nc4scm@cloud.neduet.edu.pk">
           <Mail size={14} /> nc4scm@cloud.neduet.edu.pk
         </a>
@@ -147,7 +147,7 @@ function Footer() {
         <p>
           Karachi, Pakistan
           <br />
-          1–2 May 2027
+          16–17 April 2027
         </p>
         <a href="mailto:nc4scm@cloud.neduet.edu.pk">
           nc4scm@cloud.neduet.edu.pk
@@ -224,7 +224,7 @@ function Button({
   );
 }
 function Countdown() {
-  const target = new Date("2027-05-01T00:00:00+05:00").getTime();
+  const target = new Date("2027-04-16T00:00:00+05:00").getTime();
   const [left, setLeft] = useState(() => Math.max(0, target - Date.now()));
   useEffect(() => {
     const timer = window.setInterval(
@@ -241,7 +241,7 @@ function Countdown() {
     total % 60,
   ];
   return (
-    <div className="countdown" aria-label="Countdown to 1 May 2027">
+    <div className="countdown" aria-label="Countdown to 16 April 2027">
       {values.map((value, index) => (
         <div key={index}>
           <b>{String(value).padStart(2, "0")}</b>
@@ -444,7 +444,7 @@ function Home() {
             animate={{ opacity: 1 }}
             className="eyebrow"
           >
-            1–2 MAY 2027 · KARACHI
+            16–17 APRIL 2027 · KARACHI
           </motion.span>
           <motion.h1
             className="conference-name"
@@ -647,8 +647,8 @@ function Home() {
           <span>Research areas</span>
         </div>
         <div>
-          <b>1–2</b>
-          <span>May 2027</span>
+          <b>16–17</b>
+          <span>April 2027</span>
         </div>
         <div>
           <b>Karachi</b>
@@ -832,7 +832,7 @@ function Speakers() {
       <section className="speaker-showcase section" aria-labelledby="keynote-heading">
         <span className="outline-title" aria-hidden="true">SPEAKERS</span>
         <div className="showcase-heading">
-          <span className="eyebrow dark">1–2 MAY 2027 · KARACHI</span>
+          <span className="eyebrow dark">16–17 APRIL 2027 · KARACHI</span>
           <h2 id="keynote-heading">Meet the keynote speakers</h2>
         </div>
         <div className="keynote-profiles">
@@ -932,14 +932,14 @@ function CallForPapers() {
         {!posterFailed ? (
           <a
             className="conference-poster-image"
-            href="/images/gcgc-2027-final-poster.webp"
+            href="/images/gcgc-2027-april-poster.webp"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open full-size GCGC 2027 poster in a new tab"
           >
             <img
-              src="/images/gcgc-2027-final-poster.webp"
-              alt="GCGC 2027 conference poster, 1–2 May 2027 in Karachi"
+              src="/images/gcgc-2027-april-poster.webp"
+              alt="GCGC 2027 conference poster, 16–17 April 2027 in Karachi"
               width="1080"
               height="1920"
               loading="eager"
@@ -1117,14 +1117,14 @@ function Programme() {
           <h2>Conference programme</h2>
         </div>
         <div className="day-tabs">
-          {["First Day · 1 May", "Second Day · 2 May"].map(
+          {["First Day · 16 April", "Second Day · 17 April"].map(
             (label, index) => (
               <button
                 className={day === index ? "active" : ""}
                 onClick={() => setDay(index)}
                 key={label}
               >
-                <small>{index === 0 ? "Saturday" : "Sunday"}</small>
+                <small>{index === 0 ? "Friday" : "Saturday"}</small>
                 <b>{label}</b>
               </button>
             ),
@@ -1524,7 +1524,7 @@ function Accommodation() {
       <PageHero
         eyebrow="PLAN YOUR STAY"
         title="Accommodation for GCGC 2027 delegates"
-        copy="Practical stay information for conference participants travelling to Karachi for 1–2 May 2027."
+        copy="Practical stay information for conference participants travelling to Karachi for 16–17 April 2027."
       />
       <section className="accommodation section">
         <Reveal className="accommodation-intro">
@@ -1603,7 +1603,7 @@ function Contact() {
             <CalendarDays />
             <div>
               <small>CONFERENCE DATES</small>
-              <b>1–2 May 2027</b>
+              <b>16–17 April 2027</b>
             </div>
           </div>
           <div className="contact-fact">

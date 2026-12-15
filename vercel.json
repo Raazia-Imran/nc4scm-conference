@@ -26,7 +26,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-JFlxsbMTQ8eTIwxYUEmNMXqTB2eppr6DsgB3DeGBpO0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action https://formsubmit.co; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-BFMWLvftN7radHOtk+Vcnwpc47G0nRzMOnzMVPh6+CU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action https://formsubmit.co; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests"
         }
       ]
     },
@@ -122,32 +122,42 @@
     },
     {
       "source": "/images/gcgc-2027-poster.webp",
-      "destination": "/images/gcgc-2027-final-poster.webp",
+      "destination": "/images/gcgc-2027-april-poster.webp",
       "permanent": true
     },
     {
       "source": "/images/gcgc-2027-may-poster.png",
-      "destination": "/images/gcgc-2027-final-poster.webp",
+      "destination": "/images/gcgc-2027-april-poster.webp",
       "permanent": true
     },
     {
       "source": "/images/gcgc-2027-springer-poster.webp",
-      "destination": "/images/gcgc-2027-final-poster.webp",
+      "destination": "/images/gcgc-2027-april-poster.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/gcgc-2027-final-poster.webp",
+      "destination": "/images/gcgc-2027-april-poster.webp",
       "permanent": true
     },
     {
       "source": "/og-banner.png",
-      "destination": "/og-gcgc-2027-springer.png",
+      "destination": "/og-gcgc-2027-april.png",
       "permanent": true
     },
     {
       "source": "/og-gcgc-2027-proceedings.png",
-      "destination": "/og-gcgc-2027-springer.png",
+      "destination": "/og-gcgc-2027-april.png",
       "permanent": true
     },
     {
       "source": "/og-gcgc-2027-may.png",
-      "destination": "/og-gcgc-2027-springer.png",
+      "destination": "/og-gcgc-2027-april.png",
+      "permanent": true
+    },
+    {
+      "source": "/og-gcgc-2027-springer.png",
+      "destination": "/og-gcgc-2027-april.png",
       "permanent": true
     },
     {

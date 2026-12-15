@@ -1,11 +1,11 @@
 <div align="center">
 
-![GCGC 2027 conference banner](public/og-gcgc-2027-springer.png)
+![GCGC 2027 conference banner](public/og-gcgc-2027-april.png)
 
 # GCGC 2027
 ### Global Conference on Green Construction Materials and Practices
 
-**1–2 May 2027 · Karachi, Pakistan**
+**16–17 April 2027 · Karachi, Pakistan**
 Powered by the National Center for Sustainable Construction Materials
 
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](package.json)
@@ -67,7 +67,7 @@ Node **>=22.12.0** is required; CI uses Node 24. No frontend secret, custom data
 Official website for the **Global Conference on Green Construction Materials and Practices (GCGC 2027)**, powered by the National Center for Sustainable Construction Materials (NC4SCM).
 
 - Live website: [gcgc.nc4scm.com](https://gcgc.nc4scm.com)
-- Conference dates: **1–2 May 2027**
+- Conference dates: **16–17 April 2027**
 - Conference city: **Karachi, Pakistan**
 - Official email: **nc4scm@cloud.neduet.edu.pk**
 
@@ -206,7 +206,7 @@ npm run preview
 - Update conference dates, navigation and research tracks in `src/data.ts` where applicable.
 - Page content and route components live in `src/App.tsx`.
 - Keynote profiles are read from the existing NC4SCM public Sanity dataset at build time by `scripts/sync-keynotes.mjs`; the reviewed `src/conference-content.json` snapshot keeps builds usable during CMS outages. The GCGC conference website itself is a static React/Vite site and does not have a separate poster CMS or Sanity Studio.
-- The Call for Papers poster is a static repository asset. Replace `public/images/gcgc-2027-final-poster.webp` with the approved full-size artwork (keep the same filename and WebP format), commit it, and redeploy. The page links directly to that local file in a new tab and preserves its original aspect ratio. If the file is absent or fails to load, an accessible placeholder appears instead of a broken image.
+- The Call for Papers poster is a static repository asset. Replace `public/images/gcgc-2027-april-poster.webp` with the approved full-size artwork (keep the same filename and WebP format), commit it, and redeploy. The page links directly to that local file in a new tab and preserves its original aspect ratio. If the file is absent or fails to load, an accessible placeholder appears instead of a broken image.
 - Conference dates remain release-controlled in the application, metadata and JSON-LD. Update all of them together, including the sharing banner and main NC4SCM event/announcement.
 - Add other static site images under `public/images/` and reference them as `/images/filename.ext`.
 - Add downloads under `public/downloads/` and reference them as `/downloads/filename.ext`.
