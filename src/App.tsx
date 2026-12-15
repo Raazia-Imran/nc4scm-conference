@@ -12,7 +12,6 @@ import {
   Building2,
   CalendarCheck,
   CalendarDays,
-  Download,
   ExternalLink,
   Factory,
   FileText,
@@ -34,6 +33,10 @@ import {
 import { dates, nav, people, trackGroups } from "./data";
 import conferenceContent from "./conference-content.json";
 
+const proceedingsPath = "/call-for-papers#proceedings-publication";
+const proceedingsSeries = "https://www.atlantis-press.com/proceedings/series/aer";
+const proceedingsGuidelines = "https://www.atlantis-press.com/policies";
+
 const img = (name: string) => `/images/${name}`;
 
 function Header() {
@@ -50,8 +53,10 @@ function Header() {
     setOpen(false);
     // React Router keeps the previous document scroll position between routes.
     // Reset it so the fixed navigation cannot cover the next page's heading.
-    window.scrollTo(0, 0);
-  }, [loc.pathname]);
+    const section = loc.hash && document.getElementById(loc.hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [loc.pathname, loc.hash]);
   const headerNav = nav.filter(([, p]) => p !== "/" && p !== "/registration");
   return (
     <div className={`navigation-shell ${scrolled ? "is-scrolled" : ""}`}>
@@ -128,15 +133,8 @@ function Footer() {
       <div>
         <h4>Resources</h4>
         <Link to="/call-for-papers">Submission guidelines</Link>
-        <a href="/downloads/GCGC_Paper_Template.docm" download>
-          Paper template
-        </a>
-        <a
-          href="/downloads/Springer_Nature_Proceedings_Guidelines.pdf"
-          download
-        >
-          Proceedings guidelines
-        </a>
+        <Link to={proceedingsPath}>Proceedings publication</Link>
+        <a href={proceedingsGuidelines}>Author guidelines and templates</a>
         <Link to="/archive">2025 archive</Link>
         <Link to="/privacy">Privacy notice</Link>
         <Link to="/cookies">Cookies and storage</Link>
@@ -254,20 +252,18 @@ function Countdown() {
 }
 
 function SubmissionDownloads({ compact = false }: { compact?: boolean }) {
-  const files = [
+  const resources = [
     {
-      title: "GCGC paper template",
-      copy: "Editable Springer manuscript template for preparing your submission",
-      href: "/downloads/GCGC_Paper_Template.docm",
-      meta: "DOCM",
-      Icon: FileText,
+      title: "Author guidelines and templates",
+      copy: "Find Atlantis Press author instructions and manuscript templates.",
+      href: proceedingsGuidelines,
+      Icon: BookOpen,
     },
     {
-      title: "Proceedings guidelines",
-      copy: "Springer Nature guidance for conference proceedings preparation",
-      href: "/downloads/Springer_Nature_Proceedings_Guidelines.pdf",
-      meta: "PDF",
-      Icon: BookOpen,
+      title: "Proposed proceedings series",
+      copy: "Explore Advances in Engineering Research at Atlantis Press.",
+      href: proceedingsSeries,
+      Icon: FileText,
     },
   ];
   return (
@@ -281,23 +277,22 @@ function SubmissionDownloads({ compact = false }: { compact?: boolean }) {
       <div className="downloads-heading">
         <span className="eyebrow dark">AUTHOR RESOURCES</span>
         <h2>Prepare your paper</h2>
-        {!compact && (
+        {compact && (
           <p>
-            Download the official files before formatting and submitting your
-            manuscript
+            Atlantis Press has proposed <em>Advances in Engineering Research</em> for the GCGC 2027 proceedings.{" "}
+            <Link to={proceedingsPath}>See the Call for Papers and publication details.</Link>
           </p>
         )}
       </div>
       <div className="download-cards">
-        {files.map(({ title, copy, href, meta, Icon }) => (
-          <a href={href} download className="download-card" key={href}>
+        {resources.map(({ title, copy, href, Icon }) => (
+          <a href={href} className="download-card" key={href}>
             <Icon />
             <div>
-              <small>{meta} · DOWNLOAD</small>
               <h3>{title}</h3>
               <p>{copy}</p>
             </div>
-            <Download />
+            <ExternalLink />
           </a>
         ))}
       </div>
@@ -547,6 +542,12 @@ function Home() {
             <span>LC3</span>
           </div>
         </div>
+        <div className="proceedings-publisher">
+          <Link to={proceedingsPath} aria-label="Atlantis Press proceedings publication details">
+            <img src={img("logos/atlantis-press.svg")} alt="Atlantis Press" width="120" height="39" />
+            <span>Proposed proceedings publisher</span>
+          </Link>
+        </div>
       </section>
       <section className="intro section">
         <Reveal>
@@ -765,6 +766,10 @@ function About() {
             Across two days, the conference will connect material innovation
             with performance, policy, manufacturing and real-world delivery.
           </p>
+          <p>
+            Atlantis Press has proposed <em>Advances in Engineering Research</em> for the{" "}
+            <Link to={proceedingsPath}>GCGC 2027 proceedings</Link>.
+          </p>
         </Reveal>
         <div className="about-image-row">
           <img
@@ -878,7 +883,7 @@ function CallForPapers() {
     [
       "05",
       "Upload the manuscript",
-      "Use the prescribed GCGC 2027 paper template.",
+      "Follow the manuscript formatting guidance in Author Resources.",
     ],
     [
       "06",
@@ -939,6 +944,26 @@ function CallForPapers() {
           </div>
         )}
       </section>
+      <section className="section proceedings-publication" id="proceedings-publication">
+        <div>
+          <h2>Proceedings publication</h2>
+          <p>
+            Atlantis Press has agreed in principle to publish the GCGC 2027 conference
+            proceedings, subject to a publishing agreement. The proposed series is{" "}
+            <a href={proceedingsSeries}><em>Advances in Engineering Research</em></a>.
+            Atlantis Press may assign the proceedings to a different series after evaluating the final papers.
+          </p>
+          <p>
+            Selected papers must pass peer review and technical checks to be eligible for publication.
+            At least one author of each accepted paper must register and present at GCGC 2027.
+            See the <a href={proceedingsGuidelines}>Atlantis Press author guidelines and templates</a>{" "}
+            when preparing your manuscript.
+          </p>
+        </div>
+        <div className="proceedings-logo">
+          <img src={img("logos/atlantis-press.svg")} alt="Atlantis Press" width="164" height="54" />
+        </div>
+      </section>
       <section className="paper-intro section">
         <Reveal className="paper-statement">
           <span className="eyebrow dark">THE INVITATION</span>
@@ -961,8 +986,7 @@ function CallForPapers() {
           </p>
           <span className="button disabled">Portal link to be added</span>
           <small>
-            Download the official author files below while portal access is
-            being finalized
+            Consult the publisher’s author guidelines while portal access is being finalized.
           </small>
         </Reveal>
       </section>
@@ -1156,10 +1180,13 @@ function Registration() {
       </section>
       <section className="guide section">
         <h2>Registration policies</h2>
+        <p>
+          At least one author of each accepted paper must register and present at GCGC 2027.
+          Read the <Link to={proceedingsPath}>proceedings publication requirements</Link>.
+        </p>
         {[
           "Payment method",
           "Cancellation policy",
-          "Author registration rule",
           "International delegate guidance",
         ].map((x) => (
           <div key={x}>

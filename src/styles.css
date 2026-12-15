@@ -290,3 +290,12 @@ footer{font-size:14px}footer h4,.copyright{font-size:11px}
   color: #52645e;
   font-size: 13px;
 }
+
+.proceedings-publisher{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
+.proceedings-publisher a{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#fff}
+.proceedings-publisher img,.proceedings-logo img{display:block;max-width:100%;height:auto}
+.proceedings-publication{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;background:#f0f5ef;scroll-margin-top:110px}
+.proceedings-publication > div:first-child{flex:1 1 32rem;min-width:0;max-width:75ch}
+.proceedings-publication h2{margin-top:0;font-size:clamp(30px,4vw,48px)}
+.proceedings-logo{background:#142c32;border-radius:10px;padding:16px 23px}
+.proceedings-publication a,.downloads-heading a,.about-copy a,.guide p a{text-decoration:underline;text-underline-offset:3px}
