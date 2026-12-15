@@ -17,14 +17,14 @@ export const trackGroups=[
 ] as const;
 
 export const dates=[
-  ['Call for papers opens','15 September 2026'],
-  ['Paper submission deadline','1 January 2027'],
-  ['First review decision','15 January 2027'],
-  ['Revised paper submission','30 January 2027'],
-  ['Final acceptance notification','15 February 2027'],
-  ['Camera-ready paper submission','25 February 2027'],
-  ['Author registration deadline','1 March 2027'],
-  ['GCGC 2027 conference','16–17 April 2027']
+  ['Call for papers opens','30 September 2026'],
+  ['Paper submission deadline','16 January 2027'],
+  ['First review decision','30 January 2027'],
+  ['Revised paper submission','14 February 2027'],
+  ['Final acceptance notification','2 March 2027'],
+  ['Camera-ready paper submission','12 March 2027'],
+  ['Author registration deadline','16 March 2027'],
+  ['GCGC 2027 conference','1–2 May 2027']
 ] as const;
 export const people=['Patron-in-Chief','Conference Chair','Conference Co-Chair','Technical Program Chair','Conference Secretary','Publication Chair','Finance Chair','Local Arrangements Chair'];
 export const nav=[['Home','/'],['About','/about'],['Call for Papers','/call-for-papers'],['Programme','/programme'],['Speakers','/speakers'],['Registration','/registration'],['Accommodation','/accommodation'],['Committees','/committees'],['Partners','/partners'],['Archive','/archive'],['Contact','/contact']];
