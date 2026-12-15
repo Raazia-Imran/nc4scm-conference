@@ -33,6 +33,18 @@ config.headers[0].headers = config.headers[0].headers.filter(h => h.key !== 'Con
 config.headers[0].headers.push({ key: 'Content-Security-Policy', value: csp });
 // Rewrites are limited to real routes. Missing resources receive Vercel's real 404 status.
 config.rewrites = Object.keys(pages).filter(path => path !== '/').map(path => ({ source: path, destination: `${path}.html` }));
-config.redirects = [{ source: '/images/sitemap.xml', destination: '/sitemap.xml', permanent: true }, { source: '/index.html', destination: '/', permanent: true }, ...Object.keys(pages).filter(path => path !== '/').map(path => ({ source: `${path}.html`, destination: path, permanent: true }))];
+config.redirects = [
+  { source: '/images/sitemap.xml', destination: '/sitemap.xml', permanent: true },
+  { source: '/index.html', destination: '/', permanent: true },
+  ...['/images/gcgc-2027-poster.webp', '/images/gcgc-2027-may-poster.png'].map(source => ({
+    source, destination: '/images/gcgc-2027-springer-poster.webp', permanent: true,
+  })),
+  ...['/og-banner.png', '/og-gcgc-2027-proceedings.png', '/og-gcgc-2027-may.png'].map(source => ({
+    source, destination: '/og-gcgc-2027-springer.png', permanent: true,
+  })),
+  ...Object.keys(pages).filter(path => path !== '/').map(path => ({
+    source: `${path}.html`, destination: path, permanent: true,
+  })),
+];
 await writeFile('vercel.json', JSON.stringify(config, null, 2) + '\n');
 console.log(`Generated ${Object.keys(pages).length} route documents, sitemap, 404 and CSP hash.`);

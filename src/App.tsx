@@ -34,9 +34,8 @@ import { dates, nav, people, trackGroups } from "./data";
 import conferenceContent from "./conference-content.json";
 
 const proceedingsPath = "/call-for-papers#proceedings-publication";
-const proceedingsSeries = "https://www.atlantis-press.com/proceedings/series/aer";
-const proceedingsGuidelines = "https://assets.ctfassets.net/b4d0t67iwrjs/6JQ1lOOLTq8NFpsKLyPs0K/b59bee75880736845ffdca2ce00273c2/Proceedings_-_Author_guidelines__V8_20240304.pptx";
-const proceedingsTemplate = "https://assets.ctfassets.net/b4d0t67iwrjs/61D4gQKQaJuqyRIB8i5h8h/0e1b497360ae6c6d0e04fdf5d776a9e2/Word_Template.zip";
+const proceedingsGuidelines = "https://www.springernature.com/gp/authors/publish-a-book/step-by-step-conference-proceedings";
+const proceedingsTemplate = "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27841328/data/v1";
 
 const img = (name: string) => `/images/${name}`;
 
@@ -257,13 +256,13 @@ function SubmissionDownloads({ compact = false }: { compact?: boolean }) {
   const resources = [
     {
       title: "Author guidelines",
-      copy: "Download the Atlantis Press proceedings author guidelines.",
+      copy: "Read Springer Nature’s proceedings author guidelines.",
       href: proceedingsGuidelines,
       Icon: BookOpen,
     },
     {
       title: "Word manuscript template",
-      copy: "Download the Atlantis Press template for your conference paper.",
+      copy: "Download the Springer Nature template for your conference paper.",
       href: proceedingsTemplate,
       Icon: FileText,
     },
@@ -281,7 +280,7 @@ function SubmissionDownloads({ compact = false }: { compact?: boolean }) {
         <h2>Prepare your paper</h2>
         {compact && (
           <p>
-            GCGC 2027 proceedings are planned for publication with Atlantis Press, part of Springer Nature.{" "}
+            GCGC 2027 proceedings are planned for publication with Springer Nature.{" "}
             <Link to={proceedingsPath}>See the Call for Papers and publication details.</Link>
           </p>
         )}
@@ -547,12 +546,11 @@ function Home() {
         <div className="proceedings-publisher">
           <div>
             <span className="publisher-label">PROCEEDINGS PUBLICATION</span>
-            <p>GCGC 2027 proceedings are planned for publication with Atlantis Press, part of Springer Nature.</p>
+            <p>GCGC 2027 proceedings are planned for publication with Springer Nature.</p>
             <Link to={proceedingsPath}>View publication details <ArrowRight size={16} /></Link>
           </div>
           <div className="publisher-marks">
-            <div className="atlantis-mark"><img src={img("logos/atlantis-press.svg")} alt="Atlantis Press" width="160" height="52" /></div>
-            <div className="springer-mark"><img src={img("logos/part-of-springer-nature.svg")} alt="Part of Springer Nature" width="220" height="16" /></div>
+            <div className="springer-mark"><img src={img("logos/springer.png")} alt="Springer" width="140" /></div>
           </div>
         </div>
       </section>
@@ -774,7 +772,7 @@ function About() {
             with performance, policy, manufacturing and real-world delivery.
           </p>
           <p>
-            The <Link to={proceedingsPath}>GCGC 2027 proceedings</Link> are planned for publication with Atlantis Press, part of Springer Nature.
+            The <Link to={proceedingsPath}>GCGC 2027 proceedings</Link> are planned for publication with Springer Nature.
           </p>
         </Reveal>
         <div className="about-image-row">
@@ -927,13 +925,13 @@ function CallForPapers() {
         {!posterFailed ? (
           <a
             className="conference-poster-image"
-            href="/images/gcgc-2027-may-poster.png"
+            href="/images/gcgc-2027-springer-poster.webp"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open full-size GCGC 2027 poster in a new tab"
           >
             <img
-              src="/images/gcgc-2027-may-poster.png"
+              src="/images/gcgc-2027-springer-poster.webp"
               alt="GCGC 2027 conference poster, 1–2 May 2027 in Karachi"
               width="1152"
               height="2048"
@@ -954,20 +952,17 @@ function CallForPapers() {
         <div>
           <h2>Proceedings publication</h2>
           <p>
-            Atlantis Press, part of Springer Nature, has agreed to publish the GCGC 2027 conference proceedings.
-            The proposed series is{" "}
-            <a href={proceedingsSeries}><em>Advances in Engineering Research</em></a>.
+            Publication of selected GCGC 2027 papers in Springer Nature conference proceedings is planned.
           </p>
           <p>
             Selected papers must pass peer review and technical checks to be eligible for publication.
             At least one author of each accepted paper must register and present at GCGC 2027.
-            Use the <a href={proceedingsGuidelines}>Atlantis Press author guidelines</a> and{" "}
+            Use the <a href={proceedingsGuidelines}>Springer Nature author guidelines</a> and{" "}
             <a href={proceedingsTemplate}>Word manuscript template</a> when preparing your paper.
           </p>
         </div>
         <div className="publisher-marks">
-          <div className="atlantis-mark"><img src={img("logos/atlantis-press.svg")} alt="Atlantis Press" width="164" height="54" /></div>
-          <div className="springer-mark"><img src={img("logos/part-of-springer-nature.svg")} alt="Part of Springer Nature" width="220" height="16" /></div>
+          <div className="springer-mark"><img src={img("logos/springer.png")} alt="Springer" width="140" /></div>
         </div>
       </section>
       <section className="paper-intro section">
