@@ -1,6 +1,6 @@
 <div align="center">
 
-![GCGC 2027 conference banner](public/og-gcgc-2027-april.png)
+![GCGC 2027 conference banner](public/og-gcgc-2027-conference.png)
 
 # GCGC 2027
 ### Global Conference on Green Construction Materials and Practices
@@ -125,7 +125,7 @@ These files are available from the Home page, Call for Papers page and footer.
 
 Some areas intentionally use professional preview content until official details are approved:
 
-- EasyChair submission URL
+- Microsoft CMT submission URL
 - Final conference venue and complete address
 - Additional speakers, approved portraits and keynote session titles
 - Detailed programme sessions and timings
@@ -206,7 +206,7 @@ npm run preview
 - Update conference dates, navigation and research tracks in `src/data.ts` where applicable.
 - Page content and route components live in `src/App.tsx`.
 - Keynote profiles are read from the existing NC4SCM public Sanity dataset at build time by `scripts/sync-keynotes.mjs`; the reviewed `src/conference-content.json` snapshot keeps builds usable during CMS outages. The GCGC conference website itself is a static React/Vite site and does not have a separate poster CMS or Sanity Studio.
-- The Call for Papers poster is a static repository asset. Replace `public/images/gcgc-2027-april-poster.webp` with the approved full-size artwork (keep the same filename and WebP format), commit it, and redeploy. The page links directly to that local file in a new tab and preserves its original aspect ratio. If the file is absent or fails to load, an accessible placeholder appears instead of a broken image.
+- The Call for Papers poster is a static repository asset. Replace `public/images/gcgc-2027-call-for-papers.webp` with the approved full-size artwork (keep the same filename and WebP format), commit it, and redeploy. The page links directly to that local file in a new tab and preserves its original aspect ratio. If the file is absent or fails to load, an accessible placeholder appears instead of a broken image.
 - Conference dates remain release-controlled in the application, metadata and JSON-LD. Update all of them together, including the sharing banner and main NC4SCM event/announcement.
 - Add other static site images under `public/images/` and reference them as `/images/filename.ext`.
 - Add downloads under `public/downloads/` and reference them as `/downloads/filename.ext`.
@@ -240,7 +240,7 @@ Do not add large keyword blocks to the visible hero or alter approved interface 
 
 ### Forms and external services
 
-The contact form submits through FormSubmit to the official conference email. Its default CAPTCHA is enabled and the honeypot is retained. Native validation, length limits and whitespace checks run locally; FormSubmit handles the external spam check and result page. Provider activation, server-side protections and real mailbox delivery require organizer verification. Do not send test mail without explicit authorization. The EasyChair portal remains a placeholder until the conference team supplies the official submission URL.
+The contact form submits through FormSubmit to the official conference email. Its default CAPTCHA is enabled and the honeypot is retained. Native validation, length limits and whitespace checks run locally; FormSubmit handles the external spam check and result page. Provider activation, server-side protections and real mailbox delivery require organizer verification. Do not send test mail without explicit authorization. The Microsoft CMT portal remains a placeholder until the conference team supplies the official submission URL.
 
 No application database or custom backend is currently required. Add one only when a confirmed feature cannot be handled safely by the existing static architecture.
 

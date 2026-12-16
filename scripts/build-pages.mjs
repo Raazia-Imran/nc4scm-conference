@@ -35,12 +35,13 @@ config.headers[0].headers.push({ key: 'Content-Security-Policy', value: csp });
 config.rewrites = Object.keys(pages).filter(path => path !== '/').map(path => ({ source: path, destination: `${path}.html` }));
 config.redirects = [
   { source: '/images/sitemap.xml', destination: '/sitemap.xml', permanent: true },
+  { source: '/downloads/GCGC_Paper_Template.docm', destination: '/downloads/GCGC-2027-Manuscript-Template.docm', permanent: true },
   { source: '/index.html', destination: '/', permanent: true },
-  ...['/images/gcgc-2027-poster.webp', '/images/gcgc-2027-may-poster.png', '/images/gcgc-2027-springer-poster.webp', '/images/gcgc-2027-final-poster.webp'].map(source => ({
-    source, destination: '/images/gcgc-2027-april-poster.webp', permanent: true,
+  ...['/images/gcgc-2027-poster.webp', '/images/gcgc-2027-may-poster.png', '/images/gcgc-2027-springer-poster.webp', '/images/gcgc-2027-final-poster.webp', '/images/gcgc-2027-april-poster.webp'].map(source => ({
+    source, destination: '/images/gcgc-2027-call-for-papers.webp', permanent: true,
   })),
-  ...['/og-banner.png', '/og-gcgc-2027-proceedings.png', '/og-gcgc-2027-may.png', '/og-gcgc-2027-springer.png'].map(source => ({
-    source, destination: '/og-gcgc-2027-april.png', permanent: true,
+  ...['/og-banner.png', '/og-gcgc-2027-proceedings.png', '/og-gcgc-2027-may.png', '/og-gcgc-2027-springer.png', '/og-gcgc-2027-april.png'].map(source => ({
+    source, destination: '/og-gcgc-2027-conference.png', permanent: true,
   })),
   ...Object.keys(pages).filter(path => path !== '/').map(path => ({
     source: `${path}.html`, destination: path, permanent: true,

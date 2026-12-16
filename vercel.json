@@ -116,48 +116,63 @@
       "permanent": true
     },
     {
+      "source": "/downloads/GCGC_Paper_Template.docm",
+      "destination": "/downloads/GCGC-2027-Manuscript-Template.docm",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/images/gcgc-2027-poster.webp",
-      "destination": "/images/gcgc-2027-april-poster.webp",
+      "destination": "/images/gcgc-2027-call-for-papers.webp",
       "permanent": true
     },
     {
       "source": "/images/gcgc-2027-may-poster.png",
-      "destination": "/images/gcgc-2027-april-poster.webp",
+      "destination": "/images/gcgc-2027-call-for-papers.webp",
       "permanent": true
     },
     {
       "source": "/images/gcgc-2027-springer-poster.webp",
-      "destination": "/images/gcgc-2027-april-poster.webp",
+      "destination": "/images/gcgc-2027-call-for-papers.webp",
       "permanent": true
     },
     {
       "source": "/images/gcgc-2027-final-poster.webp",
-      "destination": "/images/gcgc-2027-april-poster.webp",
+      "destination": "/images/gcgc-2027-call-for-papers.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/gcgc-2027-april-poster.webp",
+      "destination": "/images/gcgc-2027-call-for-papers.webp",
       "permanent": true
     },
     {
       "source": "/og-banner.png",
-      "destination": "/og-gcgc-2027-april.png",
+      "destination": "/og-gcgc-2027-conference.png",
       "permanent": true
     },
     {
       "source": "/og-gcgc-2027-proceedings.png",
-      "destination": "/og-gcgc-2027-april.png",
+      "destination": "/og-gcgc-2027-conference.png",
       "permanent": true
     },
     {
       "source": "/og-gcgc-2027-may.png",
-      "destination": "/og-gcgc-2027-april.png",
+      "destination": "/og-gcgc-2027-conference.png",
       "permanent": true
     },
     {
       "source": "/og-gcgc-2027-springer.png",
-      "destination": "/og-gcgc-2027-april.png",
+      "destination": "/og-gcgc-2027-conference.png",
+      "permanent": true
+    },
+    {
+      "source": "/og-gcgc-2027-april.png",
+      "destination": "/og-gcgc-2027-conference.png",
       "permanent": true
     },
     {

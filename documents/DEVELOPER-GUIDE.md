@@ -72,7 +72,7 @@ Current displayed fields: name, role, affiliation, bio, expertise and LinkedIn. 
 
 ### Activate submission/registration later
 
-Get the actual organizer-approved URL and policy text. Replace only the corresponding placeholder; confirm whether it is an external link or embedded service. Current EasyChair steps describe intent, not a working portal. Current registration cards show Fee TBC and Opening soon; they do not collect registrations or money. Any future form/payment feature changes privacy, error handling and security requirements and needs a separately scoped implementation.
+Get the actual organizer-approved URL and policy text. Replace only the corresponding placeholder; confirm whether it is an external link or embedded service. Current Microsoft CMT steps describe intent, not a working portal. Current registration cards show Fee TBC and Opening soon; they do not collect registrations or money. Any future form/payment feature changes privacy, error handling and security requirements and needs a separately scoped implementation.
 
 ### Add a route
 

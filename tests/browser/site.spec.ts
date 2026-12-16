@@ -45,10 +45,10 @@ test('conference poster uses a local repository asset and opens full-size in a n
   const placeholder = page.locator('.conference-poster-placeholder');
   if (await image.count()) {
     await expect(image).toBeVisible();
-    await expect(image).toHaveAttribute('src', '/images/gcgc-2027-april-poster.webp');
+    await expect(image).toHaveAttribute('src', '/images/gcgc-2027-call-for-papers.webp');
     expect(await image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
     const link = page.locator('.conference-poster-image');
-    await expect(link).toHaveAttribute('href', '/images/gcgc-2027-april-poster.webp');
+    await expect(link).toHaveAttribute('href', '/images/gcgc-2027-call-for-papers.webp');
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(image).toHaveCSS('object-fit', 'contain');
   } else {
@@ -138,4 +138,19 @@ test('performance callback removes query and fragment and blocks events after ex
     return { clean, expired: callback({ type: 'vital', url: location.href }) };
   });
   expect(result.clean).toMatchObject({ url: 'http://127.0.0.1:4173/cookies' }); expect(result.expired).toBeNull();
+});
+
+test('Call for Papers exposes Microsoft CMT instructions and the current manuscript template', async ({ page, request }) => {
+  const response = await request.get('/call-for-papers');
+  expect(await response.text()).toContain('<p>The Microsoft CMT service was used for managing the peer-reviewing process for this conference.');
+  await page.goto('/call-for-papers');
+  await expect(page.getByRole('link', { name: 'Open Microsoft CMT' })).toHaveAttribute('href', 'https://cmt3.research.microsoft.com/');
+  await expect(page.getByText('Conference link coming soon')).toBeVisible();
+  const path = '/downloads/GCGC-2027-Manuscript-Template.docm';
+  await expect(page.locator('main a.download-card').filter({ hasText: 'Word manuscript template' })).toHaveAttribute('href', path);
+  const template = await request.get(path);
+  expect(template.ok()).toBe(true);
+  expect((await template.body()).subarray(0, 4).toString('hex')).toBe('504b0304');
+  const legacy = await request.get('/downloads/GCGC_Paper_Template.docm', { maxRedirects: 0 });
+  expect(legacy.headers().location).toBe(path);
 });

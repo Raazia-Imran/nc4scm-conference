@@ -14,7 +14,7 @@ This is an information website. Sending an enquiry does not register attendance,
 | --- | --- | --- |
 | Home | Introduction, countdown, tracks, proposed dates, downloads and 2025 highlights | Countdown is informational; proposed author dates need organizer confirmation |
 | About | Conference purpose and principles | Displayed environmental statistic lacks freshly reviewed supporting source in this pack |
-| Call for Papers | Poster, nine research areas, paper guidance and downloads | Dedicated EasyChair link has not been provided |
+| Call for Papers | Poster, nine research areas, paper guidance and downloads | Dedicated Microsoft CMT link has not been provided |
 | Programme | Two-day programme layout | Preview, not confirmed sessions or timings |
 | Speakers | Two keynote biographies, expertise and LinkedIn links | Speaker text is bundled during build; additional speakers need approved input |
 | Registration | Delegate categories and future policy areas | Fees TBC; no online payment or registration completion |
@@ -33,7 +33,7 @@ Open Call for Papers. Select the poster to open its full-size image in a separat
 
 Download the GCGC Paper Template (DOCM) and Springer Nature Proceedings Guidelines (PDF) from Call for Papers, Home resources or the footer. These downloads help with preparation; they do not submit the paper or guarantee publication. The body of the template/guidelines was not audited for publisher requirements in this checkpoint. Follow the actual approved author instructions when the organizers finalize them.
 
-The site currently describes an eight-stage EasyChair workflow but has no dedicated GCGC submission URL. Do not search for or use an unverified portal as though it were official. Ask the conference team through the official address when the link becomes available.
+The site currently describes an eight-stage Microsoft CMT workflow but has no dedicated GCGC submission URL. Do not search for or use an unverified portal as though it were official. Ask the conference team through the official address when the link becomes available.
 
 ## 4. Tracks and archive
 
@@ -63,6 +63,6 @@ The conference has no separate general-purpose content editor or poster Studio. 
 
 ## 8. Organizer information still needed
 
-UNRESOLVED: Dedicated EasyChair URL; confirmed submission milestones; venue/address; final programme; fees, payment/cancellation/refund policies; committee names; partner logos; accommodation eligibility/hotels/booking; contact-provider confirmation; enquiry retention/privacy responsibility.
+UNRESOLVED: Dedicated Microsoft CMT URL; confirmed submission milestones; venue/address; final programme; fees, payment/cancellation/refund policies; committee names; partner logos; accommodation eligibility/hotels/booking; contact-provider confirmation; enquiry retention/privacy responsibility.
 
 Do not treat the proposed milestones or preview registration packages as final travel, payment or acceptance commitments. When the site is unavailable on a device, record the exact URL, time, error and network for the developer. This checkpoint observed a DNS-resolution error from the connected computer; its cause is not established.

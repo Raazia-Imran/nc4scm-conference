@@ -35,7 +35,9 @@ import conferenceContent from "./conference-content.json";
 
 const proceedingsPath = "/call-for-papers#proceedings-publication";
 const proceedingsGuidelines = "https://www.springernature.com/gp/authors/publish-a-book/step-by-step-conference-proceedings";
-const proceedingsTemplate = "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27841328/data/v1";
+const proceedingsTemplate = "/downloads/GCGC-2027-Manuscript-Template.docm";
+const cmtSignIn = "https://cmt3.research.microsoft.com/";
+const cmtAuthorGuide = "https://cmt3.research.microsoft.com/docs/help/author/author-submission-form.html";
 
 const img = (name: string) => `/images/${name}`;
 
@@ -135,7 +137,7 @@ function Footer() {
         <Link to="/call-for-papers">Submission guidelines</Link>
         <Link to={proceedingsPath}>Proceedings publication</Link>
         <a href={proceedingsGuidelines}>Author guidelines</a>
-        <a href={proceedingsTemplate}>Word manuscript template</a>
+        <a href={proceedingsTemplate} download>Word manuscript template</a>
         <Link to="/archive">2025 archive</Link>
         <Link to="/privacy">Privacy notice</Link>
         <Link to="/cookies">Cookies and storage</Link>
@@ -262,7 +264,7 @@ function SubmissionDownloads({ compact = false }: { compact?: boolean }) {
     },
     {
       title: "Word manuscript template",
-      copy: "Download the Springer Nature template for your conference paper.",
+      copy: "Download the GCGC 2027 Word template (.docm).",
       href: proceedingsTemplate,
       Icon: FileText,
     },
@@ -280,14 +282,14 @@ function SubmissionDownloads({ compact = false }: { compact?: boolean }) {
         <h2>Prepare your paper</h2>
         {compact && (
           <p>
-            GCGC 2027 proceedings are planned for publication with Springer Nature.{" "}
-            <Link to={proceedingsPath}>See the Call for Papers and publication details.</Link>
+            GCGC 2027 will use Microsoft CMT for paper submissions.{" "}
+            <Link to="/call-for-papers">View submission instructions and deadlines.</Link>
           </p>
         )}
       </div>
       <div className="download-cards">
         {resources.map(({ title, copy, href, Icon }) => (
-          <a href={href} className="download-card" key={href}>
+          <a href={href} download={href === proceedingsTemplate} className="download-card" key={href}>
             <Icon />
             <div>
               <h3>{title}</h3>
@@ -873,13 +875,13 @@ function CallForPapers() {
   const steps = [
     [
       "01",
-      "Create or log in to EasyChair",
-      "Authors must create an EasyChair account or use an existing account.",
+      "Sign in to Microsoft CMT",
+      "Sign in with an existing CMT account or register for one.",
     ],
     [
       "02",
       "Select GCGC 2027",
-      "Access the official GCGC 2027 submission portal.",
+      "Use the GCGC 2027 conference link once it is posted here. In the Author Console, select Create new submission when submissions open.",
     ],
     [
       "03",
@@ -889,12 +891,12 @@ function CallForPapers() {
     [
       "04",
       "Select a conference track",
-      "Choose the most relevant track and research area.",
+      "Choose the most relevant track and any subject areas requested in the form.",
     ],
     [
       "05",
       "Upload the manuscript",
-      "Follow the manuscript formatting guidance in Author Resources.",
+      "Use the conference template, upload the requested file, and click Submit. Keep your paper ID and confirmation email.",
     ],
     [
       "06",
@@ -932,13 +934,13 @@ function CallForPapers() {
         {!posterFailed ? (
           <a
             className="conference-poster-image"
-            href="/images/gcgc-2027-april-poster.webp"
+            href="/images/gcgc-2027-call-for-papers.webp"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open full-size GCGC 2027 poster in a new tab"
           >
             <img
-              src="/images/gcgc-2027-april-poster.webp"
+              src="/images/gcgc-2027-call-for-papers.webp"
               alt="GCGC 2027 conference poster, 16–17 April 2027 in Karachi"
               width="1080"
               height="1920"
@@ -965,7 +967,7 @@ function CallForPapers() {
             Selected papers must pass peer review and technical checks to be eligible for publication.
             At least one author of each accepted paper must register and present at GCGC 2027.
             Use the <a href={proceedingsGuidelines}>Springer Nature author guidelines</a> and{" "}
-            <a href={proceedingsTemplate}>Word manuscript template</a> when preparing your paper.
+            <a href={proceedingsTemplate} download>Word manuscript template</a> when preparing your paper.
           </p>
         </div>
         <div className="publisher-marks">
@@ -981,20 +983,18 @@ function CallForPapers() {
             Measurable impact
           </h2>
           <p>
-            All manuscripts will be submitted electronically through the GCGC
-            2027 EasyChair Submission Portal.
+            Submit GCGC 2027 papers through Microsoft Conference Management Toolkit (CMT), the platform used to manage submissions and peer review.
           </p>
         </Reveal>
         <Reveal className="paper-overview-card">
           <span className="paper-card-label">SUBMISSION ACCESS</span>
-          <h3>EasyChair portal</h3>
+          <h3>Microsoft CMT</h3>
           <p>
-            The dedicated GCGC 2027 EasyChair link has not yet been provided.
-            Submission access will appear here as soon as it is confirmed.
+            The GCGC 2027 submission link will be posted here once it is confirmed. You can set up a CMT account and prepare your manuscript in the meantime.
           </p>
-          <span className="button disabled">Portal link to be added</span>
+          <a href={cmtSignIn} className="button">Open Microsoft CMT</a>
           <small>
-            Consult the publisher’s author guidelines while portal access is being finalized.
+            <a href={cmtAuthorGuide}>Read Microsoft’s submission guide</a>
           </small>
         </Reveal>
       </section>
@@ -1033,7 +1033,7 @@ function CallForPapers() {
       </section>
       <section className="submission-cycle section">
         <div className="cycle-heading">
-          <span className="eyebrow dark">EASYCHAIR WORKFLOW</span>
+          <span className="eyebrow dark">MICROSOFT CMT WORKFLOW</span>
           <h2>From manuscript to final submission</h2>
           <p>Follow the eight stages in sequence</p>
         </div>
@@ -1079,8 +1079,8 @@ function CallForPapers() {
       </section>
       <section className="submission-links section">
         <div>
-          <small>EASYCHAIR SUBMISSION LINK</small>
-          <b>To be added</b>
+          <small>GCGC 2027 MICROSOFT CMT LINK</small>
+          <b>Conference link coming soon</b>
         </div>
         <div>
           <small>CONFERENCE EMAIL</small>
