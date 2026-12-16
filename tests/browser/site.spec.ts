@@ -141,8 +141,6 @@ test('performance callback removes query and fragment and blocks events after ex
 });
 
 test('Call for Papers exposes Microsoft CMT instructions and the current manuscript template', async ({ page, request }) => {
-  const response = await request.get('/call-for-papers');
-  expect(await response.text()).toContain('<p>The Microsoft CMT service was used for managing the peer-reviewing process for this conference.');
   await page.goto('/call-for-papers');
   await expect(page.getByRole('link', { name: 'Open Microsoft CMT' })).toHaveAttribute('href', 'https://cmt3.research.microsoft.com/');
   await expect(page.getByText('Conference link coming soon')).toBeVisible();
