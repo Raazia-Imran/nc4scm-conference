@@ -12,6 +12,9 @@ function render(path, title, description, missing = false) {
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*("\s*\/?>)/, `$1${escape(title)}$2`)
     .replace(/(<meta\s+property="og:description"\s+content=")[^"]*("\s*\/?>)/, `$1${escape(description)}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*("\s*\/?>)/, `$1${url}$2`);
+  if (path === '/call-for-papers') {
+    html = html.replace('</body>', `  <div class="cmt-acknowledgment"><p>The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p></div>\n</body>`);
+  }
   if (path !== '/') html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
   if (missing) html = html.replace(/<link rel="canonical"[^>]*>/, '');
   return html.replace('</head>', `<meta name="robots" content="${preview || missing ? 'noindex, follow' : 'index, follow'}" />\n</head>`);

@@ -323,3 +323,12 @@ footer{font-size:14px}footer h4,.copyright{font-size:11px}
   .institution-logos .institution-publisher{grid-column:auto}
   .institution-logos>:nth-last-child(2){border-bottom:0}
 }
+
+.cmt-acknowledgment {
+  padding: 20px clamp(24px, 8vw, 140px);
+  background: #f1f4ec;
+  color: #425a56;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.cmt-acknowledgment p { margin: 0; }

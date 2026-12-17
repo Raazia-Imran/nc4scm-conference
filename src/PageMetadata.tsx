@@ -7,6 +7,19 @@ export default function PageMetadata() {
   useEffect(() => {
     const path = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
     const page = (pages as Record<string, string[]>)[path];
+    const existingAcknowledgment = document.querySelector<HTMLElement>('.cmt-acknowledgment');
+    if (path === '/call-for-papers') {
+      if (existingAcknowledgment) existingAcknowledgment.hidden = false;
+      else {
+        const section = document.createElement('div');
+        section.className = 'cmt-acknowledgment';
+        const paragraph = document.createElement('p');
+        paragraph.textContent = 'The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.';
+        section.appendChild(paragraph);
+        document.body.appendChild(section);
+      }
+    } else if (existingAcknowledgment) existingAcknowledgment.hidden = true;
+
     document.title = page?.[0] || 'Page not found | GCGC 2027';
     const set = (selector: string, content: string) => document.querySelector(selector)?.setAttribute('content', content);
     set('meta[name="description"]', page?.[1] || 'The requested conference page could not be found.');
